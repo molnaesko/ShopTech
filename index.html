@@ -57,9 +57,9 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:14px}footer s
 @media(max-width:820px){header{flex-wrap:wrap;gap:8px}#logo{margin-right:auto}header input{order:3;flex:1 0 100%}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}nav{overflow:auto;flex-wrap:nowrap;padding-bottom:8px;scrollbar-width:thin}nav button{flex-shrink:0}.filters{margin-top:8px}.filters input{flex:1}.location{grid-template-columns:1fr}#fav span{display:none}header button{padding:10px;min-height:42px}}
 @media(max-width:600px){body{padding:0 12px 24px}.top{font-size:12px;gap:6px}#theme{font-size:0;gap:0}header{padding:16px 0}strong{font-size:23px}strong:before{width:26px;height:26px;margin-right:6px}#logo small{font-size:11px}header input{padding:11px 14px}section{display:block;padding:22px;text-align:center;border-radius:20px}section img{width:100%;height:140px;margin-top:16px;display:block}section small{font-size:10px}h1{margin:7px 0;font-size:30px}#hero{margin-top:14px;font-size:14px;padding:11px 14px}h2{font-size:22px;margin:20px 0 14px}select,nav button{padding:10px;font-size:13px}.filters select{flex:1 0 46%;max-width:100%}#brand{flex:1 0 100%}.filters:has(#inch:not([hidden])) #brand{flex:1 0 46%}nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}.filters input{width:0;padding:10px 8px;font-size:16px}.filters button{padding:8px}article{padding:8px;border-radius:15px}.view img{padding:8px;height:126px;margin-bottom:9px}.heart{top:12px;right:12px;width:30px;height:30px}.heart svg{width:16px}.view h3{font-size:14px}.view p{font-size:12px;margin-bottom:12px}.view small{font-size:11px}b{font-size:17px}article .row button{width:100%;padding:10px 3px}#pager{gap:6px;font-size:13px}#pager button{padding:10px}dialog,.location{padding:15px}iframe{height:220px}}
 @media(max-width:380px){header button{font-size:12px;padding:8px}header{gap:5px}#logo small{font-size:10px}strong{font-size:20px}#catalog{font-size:19px}#results{font-size:12px}select{font-size:12px}#pager button{padding:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}[hidden]{display:none!important}article button:disabled,dialog button:disabled{opacity:.65;cursor:default;font-size:12px}</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}[hidden]{display:none!important}article button:disabled,dialog button:disabled{opacity:.65;cursor:default;font-size:12px}section{padding-bottom:64px}section small{color:white}section img{background:white;border-radius:20px;padding:12px;box-sizing:border-box}#controls{position:absolute;bottom:12px;left:5%;display:flex;align-items:center;gap:10px;font-size:13px}#controls button{width:36px;height:36px;padding:0;background:#ffffff1c;border:1px solid #ffffff55;color:white;font-size:20px}#controls button:hover{background:#ffffff45}#controls #stopPromo{font-size:14px}@media(max-width:600px){#controls{left:50%;transform:translateX(-50%);white-space:nowrap}#caption{font-size:13px}section img{margin-inline:auto;width:80%}}</style>
 <div class="top row"><a href="#about">⌖ Донецк</a><a href="#about">Адрес на карте ↗</a><button id=theme type=button></button></div><header><div id=logo><strong>TechShop</strong><small>Магазин техники в ДНР</small></div><input type=search placeholder="Товар, модель или бренд" aria-label="Поиск"><button id=fav aria-label="Избранное"></button><button class=on id=cart>Корзина</button></header>
-<section><div><small>ДОМАШНИЙ КИНОТЕАТР</small><h1>Xiaomi TV A Pro</h1>50″ &nbsp; / &nbsp; 4K QLED &nbsp; / &nbsp; 2026<br><button id=hero></button></div><img alt="Xiaomi TV A Pro"></section>
+<section><div><small></small><h1></h1><span id=caption></span><br><button id=hero></button></div><img alt="" referrerpolicy="no-referrer"><div id=controls><button aria-label="Назад" onclick="slide(-1)">‹</button><span id=slideNum></span><button aria-label="Далее" onclick="slide(1)">›</button><button id=stopPromo></button></div></section>
 <div class=row><h2 id=catalog>Каталог <small id=results></small></h2><select aria-label="Сортировка"><option>По умолчанию<option>Сначала дешевле<option>Сначала дороже</select></div><nav></nav><div class=filters><select id=brand aria-label="Бренд"></select><select id=inch hidden aria-label="Диагональ телевизора"></select><input id=low type=number min=0 placeholder="От, ₽"><input id=high type=number min=0 placeholder="До, ₽"><button onclick="resetAll()">Сбросить</button></div><main></main><div id=pager></div>
 <dialog><div class=row><b>Корзина</b><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div id=items></div></dialog>
 <dialog id=detail></dialog><footer id=about><div class=row><strong>TechShop</strong><a href="#catalog">К каталогу ↑</a></div><div class=location><div><small>ДОНЕЦК · ДНР</small><h2>ул. Артёма, 125</h2><p>Ориентир на карте Донецка</p><a class=maplink href="https://yandex.ru/maps/?ll=37.80518%2C48.00692&amp;z=17&amp;text=Донецк%2C%20улица%20Артёма%2C%20125" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a></div><iframe loading=lazy title="Донецк, улица Артёма, 125" src="https://yandex.ru/map-widget/v1/?ll=37.80518%2C48.00692&amp;z=17&amp;pt=37.80518%2C48.00692%2Cpm2rdm" allowfullscreen></iframe></div><div class=row><small>© TechShop · 2026</small><a href="#logo">Наверх ↑</a></div></footer>
@@ -108,11 +108,36 @@ function show(i){let x=data[i];detail.innerHTML=`<div class=row><small>${x.c} / 
 function saveList(){let a=document.createElement('a');a.download='TechShop.txt';a.href=URL.createObjectURL(new Blob([data.map((x,i)=>count(i)?x.n+' × '+count(i)+' — '+rub(x.p*count(i)):'').filter(Boolean).join('\\n')+'\\nИтого '+rub(data.reduce((s,x,i)=>s+x.p*count(i),0))],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#fav').onclick=()=>{let on=!only;resetAll();only=on;render();$('#catalog').scrollIntoView()}
 lo.oninput=hi.oninput=refresh
-$('section img').onclick=()=>show(0)
+const promos=[
+['Xiaomi TV A Pro 50″ 2026','Домашний кинотеатр','Xiaomi TV A Pro','50″   /   4K QLED   /   2026',''],
+['Маршрутизатор TP-Link Archer AX55','Сеть для дома','Archer AX55','TP-Link   /   Wi-Fi 6','linear-gradient(115deg,#062838,#067677 65%,#74ddd0)'],
+['Беспроводной контроллер Microsoft Xbox Series Robot White','Игры и консоли','Xbox Series','Контроллер   /   Robot White','linear-gradient(110deg,#241333,#902958 65%,#ff996f)'],
+['Беспроводные наушники Realme Buds Air 7 Pro RMA2407','Музыка с собой','Buds Air 7 Pro','realme   /   Беспроводные наушники','linear-gradient(115deg,#111b46,#254baf 65%,#81c6ff)']
+].map(([n,...rest])=>[data.findIndex(x=>x.n===n&&!x.off&&!x.sold),...rest]).filter(t=>t[0]>=0)
+let pos=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const panel=$('section'),pic=$('section img'),pauseBtn=$('#stopPromo')
+function promo(){
+if(!promos.length){panel.style.display='none';return}
+let [i,k,title,caption,bg]=promos[pos],x=data[i]
+panel.style.background=bg
+$('section small').textContent=k.toUpperCase()
+$('section h1').textContent=title
+$('#caption').textContent=caption
+pic.alt=x.n;pic.src=x.img;pic.onclick=()=>show(i)
+$('#hero').textContent=(count(i)?'В корзине':'В корзину')+' · '+rub(x.p)
+$('#hero').onclick=()=>count(i)?box.showModal():change(i,1)
+$('#slideNum').textContent=(pos+1)+' / '+promos.length
+pauseBtn.textContent=paused?'▶':'Ⅱ'
+pauseBtn.setAttribute('aria-label',paused?'Продолжить':'Пауза')
+}
+function slide(step){if(!promos.length)return;pos=(pos+step+promos.length)%promos.length;promo()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pic.animate?.([{opacity:.25,transform:'translateX(12px)'},{opacity:1,transform:'none'}],350)}
+pauseBtn.onclick=()=>{paused=!paused;promo()}
+setInterval(()=>{if(!paused&&!document.hidden&&!$('dialog[open]')&&!$('#hero').matches(':focus')&&!(matchMedia('(hover:hover)').matches&&panel.matches(':hover')))slide(1)},6000)
 function render(){
 inch.hidden=cat!=='Телевизоры';if(inch.hidden)inch.value=''
 $('#fav').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.5C-2 6 6 0 12 6c6-6 14 0 8.5 6.5Z"/></svg> <span>Избранное </span>'+likes.length;$('#fav').className=only?'on':''
-$('nav').innerHTML=[...new Set(['Все','Роутеры','Принтеры и МФУ','Холодильники','Стиральные машины',...data.filter(x=>!x.off).map(x=>x.c)])].map(c=>`<button class="${cat===c?'on':''}" onclick="cat=this.textContent;inch.value='';brand.value='';refresh()">${c}</button>`).join('')
+$('nav').innerHTML=[...new Set(['Телевизоры','Роутеры','Холодильники','Смартфоны','Стиральные машины','Принтеры и МФУ','Все',...data.filter(x=>!x.off).map(x=>x.c)])].map(c=>`<button class="${cat===c?'on':''}" onclick="cat=this.textContent;inch.value='';brand.value='';refresh()">${c}</button>`).join('')
 let brands=[...new Set(data.filter(x=>!x.off&&(cat==='Все'||x.c===cat)).map(x=>x.b))].sort()
 let prev=brand.value
 brand.innerHTML='<option value="">Все бренды</option>'+brands.map(b=>'<option>'+b+'</option>').join('')
@@ -127,13 +152,13 @@ $('main').innerHTML=ids.slice(page*limit,(page+1)*limit).map(i=>{let x=data[i];r
 let total=0,num=0
 $('#items').innerHTML=data.map((x,i)=>{let n=count(i);if(!n)return '';num+=n;total+=n*x.p;return `<hr><h3>${x.n}</h3><div class=row><span><button onclick="change(${i},-1)">−</button>${n}<button onclick="change(${i},1)">+</button></span>${rub(n*x.p)}</div>`}).join('')+(num?'<hr><b>Итого '+rub(total)+'</b><p>Сохраните список товаров и итоговую стоимость.</p><button class=on onclick="saveList()">Скачать список</button>':'<p>Корзина пока пуста</p>')
 $('#cart').textContent='Корзина · '+num
-$('#hero').textContent=(count(0)?'В корзине':'В корзину')+' · '+rub(data[0].p)
+promo()
 }
-$('section img').src=data[0].img
-$('#hero').onclick=()=>count(0)?box.showModal():change(0,1)
+
+
 $('#cart').onclick=()=>box.showModal()
 q.oninput=sort.onchange=refresh;render()
-const shopRevision=1797619910037
+const shopRevision=1797620288231
 let checkingShop=false,lastChecked=0
 async function checkShop(){
 if(document.hidden||checkingShop||Date.now()-lastChecked<12000||location.protocol!=='https:'||document.querySelector('dialog[open]'))return
