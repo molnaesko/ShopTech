@@ -133,6 +133,25 @@ $('section img').src=data[0].img
 $('#hero').onclick=()=>count(0)?box.showModal():change(0,1)
 $('#cart').onclick=()=>box.showModal()
 q.oninput=sort.onchange=refresh;render()
+const shopRevision=1797618367412
+let checkingShop=false,lastChecked=0
+async function checkShop(){
+if(document.hidden||checkingShop||Date.now()-lastChecked<12000||location.protocol!=='https:'||document.querySelector('dialog[open]'))return
+checkingShop=true;lastChecked=Date.now()
+try{
+let url=new URL(location.href);url.searchParams.set('catalog_check',String(Date.now()))
+let r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)})
+if(!r.ok)return
+let next=Number((await r.text()).match(/const shopRevision=(\d+)/)?.[1])
+if(next>shopRevision&&!document.querySelector('dialog[open]')&&!document.hidden){
+let dest=new URL(location.href);if(Number(dest.searchParams.get('catalog_v'))>=next)return
+dest.searchParams.set('catalog_v',String(next));location.replace(dest.href)
+}
+}catch{}finally{checkingShop=false}}
+window.addEventListener('pageshow',checkShop)
+document.addEventListener('visibilitychange',checkShop)
+setInterval(checkShop,45000)
+
 </script></html>
 
 
